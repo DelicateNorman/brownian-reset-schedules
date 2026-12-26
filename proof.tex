@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Is geometric resetting optimal at unknown distance?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}FIRST PASSAGE \quad / \quad RESETTING AT UNKNOWN DISTANCE}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{green}STATISTICAL PHYSICS \quad / \quad PROBLEM AND PARTIAL RESULTS}
+\bigskip
+
+{\huge\bfseries\color{ink}Is geometric resetting optimal for a Brownian search at unknown distance?\par}
+\medskip
+Xinglang Zhang (Independent Researcher) \quad and \quad Zhiqing Cui (HKUST)
+
+{\small Equal proposer contributions (50\% each) \quad / \quad 26 December 2026}
+\subt{The problem}
+A Brownian particle on the line starts at zero with variance $2t$. Its target is a fixed point $x>0$. Draw one infinite sequence of durations $t_i>0$ with $\sum_i t_i=\infty$ almost surely, independently of the Brownian motion and without knowing $x$. The durations are finite and arbitrarily dependent. At the end of each unsuccessful run, reset instantaneously to zero and use fresh Brownian increments. Stop immediately at first contact. There is no path feedback and no reset cost. Let $T(x)$ be the elapsed time, infinite on failure.
+
+The same law $\mathcal A$ must serve every distance. The target is chosen without knowledge of the realized random seed. Define
+\[
+  \rho=\inf_{\mathcal A}\limsup_{x\to\infty}
+             \frac{\E_{\mathcal A}T(x)}{x^2}.
+\]
+Let $G$ be the corresponding infimum restricted to $t_i=\exp((i+U)h)$ for $i=0,1,\ldots$, with $h>0$ fixed and a single uniform $U$ on $[0,1)$. The expectation includes all randomness. \textbf{Is $\rho=G$?}
+
+\subt{Results submitted for review}
+We obtain
+\[
+ \boxed{1.6299\le \rho\le G,\qquad 1.78891248<G<1.78891249.}
+\]
+We also prove that $\rho$ equals the infimum over finite lists of durations repeated at successively larger scales with a single random log phase. Thus a negative answer has a finite witness, including when a putative improvement uses an infinite, nonperiodic random plan. A weighted finite-horizon problem approximates $\rho$ with error at most $40/L$ for a log-scale range of length $L$. It gives a computability result, without deciding equality.
+
+\textbf{Open step.} A positive answer must control finite lists of arbitrary length, with arbitrary order, repetitions and dilation. The numerical experiments on several lengths do not do that. A negative answer can give any list that provably beats the one-duration optimum.
+
+\page{1 \quad Normalization and periodic lists}
+Write $y=\log x^2$ and $s=t/x^2$. Brownian scaling and reflection give survival $S$, success $F$ and normalized mean time spent $C$ on an attempt of duration $t$:
+\begin{align*}
+ S(s)&=\erf(1/(2\sqrt{s})),\qquad F(s)=1-S(s),\\
+ C(s)&=\int_0^s S(v)\dd v
+       =sS(s)+\sqrt{s/\pi}\,\ee^{-1/(4s)}-F(s)/2.
+\end{align*}
+The last equality follows by differentiation and the limit at zero. We use $C(s)\le\min(s,2\sqrt{s/\pi})$, $S(s)\le1/\sqrt{\pi s}$ and $F(s)\le\exp(-1/(4s))\le2s$. The exponential estimate follows by shifting the Gaussian tail integral. Conditional on the durations, the expected cost in units of $x^2$ is the sum of $C(s_i)$ multiplied by the survival products of preceding attempts, by independence and monotone convergence.
+
+\subt{A finite list and one random phase}
+Choose log durations $a_1,\ldots,a_m\in\R$ and period $L>0$. In block $j=0,1,\ldots$ run the list in order with durations $\exp(a_i+jL+UL)$. No monotonicity is required. For calculation only, extend the block index to all integers and set
+\[
+ z_{ji}=a_i+jL-y,\qquad
+ P_{ji}(y)=\prod_{(k,l)<(j,i)} S(\ee^{z_{kl}}),\qquad
+ D(y)=\sum_{j\in\mathbb Z}\sum_{i=1}^m P_{ji}(y) C(\ee^{z_{ji}}).
+\]
+The order is lexicographic. The physical schedule starts at block zero. The two-sided formula has no random phase yet. It is $L$-periodic by reindexing.
+
+On a compact $y$-interval the negative tail of durations is uniformly summable. Its omitted failure-to-survive probability is bounded by twice that tail. For positive $j$ use one slot in each previous nonnegative block and $S(s)\le 1/\sqrt{\pi s}$ to get survival bounded by $\exp(-Lj^2/4+O(j+1))$. This also bounds the positive tail when all negative blocks have been removed. Hence $D$ is continuous and the same truncation arguments hold uniformly on compact parameter sets with fixed $m$ and $L$ separated from zero.
+
+For $y\to\infty$ subtract $UL$ from $y$ and reindex into one period. The initial block tends to $-\infty$ uniformly in $U$. The omitted cost tends to zero and the omitted survival product tends uniformly to one. The random phase now averages over one full period. The performance of the physical schedule therefore has a limit
+\begin{equation}\label{mean}
+                        W(a,L)=L^{-1}\int_0^L D(y)\dd y.
+\end{equation}
+Multiplying all durations by a constant leaves this mean unchanged.
+
+\page{2 \quad Approximating an arbitrary search plan}
+Fix $L>0$ and put $A=\exp L$. Consider any finite deterministic list whose durations sum to $A$. Let $p(y)$ be its normalized expected cost to first contact or exhaustion at target $\exp(y/2)$. Denote by $B_L$ the infimum over these lists of
+\[
+ \frac{1}{Z_L}\left[\int_0^L(1+4\ee^{(y-L)/2})p(y)\dd y+10p(0)\right],
+ \qquad Z_L=L+8(1-\ee^{-L/2})+10 .
+\]
+Then
+\begin{equation}\label{glue}
+ B_L\le \rho\le \inf_{m,a} W(a,L)\le (Z_L B_L+4)/L.
+\end{equation}
+
+\textbf{Lower comparison.} For any plan with finite limsup $b$ and any $\eta>0$, its normalized expected time is at most $b+\eta$ at all sufficiently large distances. Scale every duration down by $x_0^2$ for such a starting distance $x_0$. By Brownian scaling this bound now holds for every $y\ge0$. Cut the list at total duration $A$, shortening the last attempt if necessary. The cut occurs after finitely many runs almost surely. This can only reduce the time spent. Average the weighted functional over the plans. Its expectation is at least the deterministic infimum, proving $B_L\le b+\eta$. The middle comparison follows by admissibility.
+
+\subt{Closing a list into a period}
+Append three further attempts of duration $A$ each. Repeat this enlarged list using period $L$ as on page 2. We bound the integral of its two-sided cost on $0\le y\le L$.
+\begin{itemize}
+\item All blocks $j<0$ together cost at most $4A\ee^{-y}/(A-1)$. The integral is at most 4.
+\item In block zero ignore survival through earlier blocks. The original list costs $p(y)$. Its exhaustion probability is at most $p(y)\ee^{y-L}$ because exhaustion costs $A\ee^{-y}$. The three appended attempts together cost in expectation at most
+\[
+ p(y)\ee^{y-L}\,3C(\ee^{L-y})\le 4p(y)\ee^{(y-L)/2}.
+\]
+\item In block $j\ge1$ put $u=jL-y\ge0$. To reach it one must survive the preceding three appended attempts, with probability at most $\ee^{-3u/2}$. The current list's conditional normalized cost is at most $\ee^u p(0)$. Indeed the unnormalized time in a fixed list at target $\ee^{-u/2}\le1$ is bounded by that at target one by coupling the same paths. The conditional exhaustion probability is at most $p(0)/A$. The three new attempts thus add at most $4p(0)\ee^{(u-L)/2}\le4p(0)\ee^u$. Summing the integrals gives at most $5p(0)\int_0^\infty\ee^{-u/2}\dd u=10p(0)$.
+\end{itemize}
+This proves \eqref{glue} after taking the infimum. The extra weight and atom pay for the joins.
+
+\page{3 \quad Finite witnesses and the error bound}
+Because $\rho\le G<2$ as proved below, \eqref{glue} implies
+\[
+ B_L\le \rho\le \inf_{m,a} W(a,L)\le B_L+\frac{40}{L}.
+\]
+In particular,
+\[
+         \rho=\inf_{L>0,\,m\ge1,\,a\in\R^m} W(a,L).
+\]
+If $\rho<G$, a finite list already beats $G$ strictly. By continuity from page 2 it can have rational log durations and rational positive period. It need not be ordered by duration. This establishes a finite witness property without assuming that the infimum is attained.
+
+\subt{Why the comparison is effective}
+Take a positive integer $L$ and $0<d<1/4$ rational. Delete all durations shorter than $d$ from a horizon list and append their sum in one attempt if positive. There are at most $\lceil A/d\rceil+1$ attempts left. Couple the Brownian paths on retained attempts. If no deleted path hits the target, this operation cannot increase the time spent, including when the old list was exhausted. In every case the normalized time is at most $A$ for $y\ge0$. The probability of any hit in the deleted paths, sampled even if never used, is at most
+\[
+ \sum_{i:t_i<d}\exp(-1/(4t_i))
+       \le (A/d)\exp(-1/(4d)),
+\]
+by monotonicity of $\exp(-1/(4t))/t$ up to $1/4$. Thus the extra cost in the normalized functional is at most $A^2\exp(-1/(4d))/d$. Pick $d$ to make this arbitrarily small.
+
+Pad with zero durations at no cost, defining $F(0)=C(0)=0$. For example use $\lceil 3^L/d\rceil+1$ slots. The horizon search now takes place on a compact simplex. A rational mesh of the fractions $t_i/A$ suffices. Indeed $|C'|\le1$ and
+\[
+ F'(s)=\frac{\exp(-1/(4s))}{2\sqrt\pi\,s^{3/2}}<2
+\]
+by maximization at $s=1/6$. The change in $p(y)$ is at most $(1+2A)\sum_i|\Delta t_i|$, by telescoping survival products and using the total cost bound. The same estimate on normalized durations gives a Lipschitz bound $A(1+2A)$ in $y$ over $[0,L]$. Uniform quadrature of the weighted integral is therefore effective, as is evaluation of the atom. The elementary functions and erf at positive computable inputs can be enclosed to any precision.
+
+These bounds compute $\rho$ to arbitrary absolute tolerance by first increasing $L$, then shrinking $d$ and refining the finite meshes. The procedure can be extremely expensive. Computability of a real value does not decide its equality to another computable real.
+
+\page{4 \quad A lower bound for every schedule}
+For a fixed slot $i$ of a periodic list write $z=a_i+jL-y$. Preceding log durations in the same normalized units have the form $z+d$ with the offsets $d$ independent of $j,y$. Let $P_i(z)$ be the product of their survivals. Unfolding \eqref{mean} over $j$ gives
+\[
+ LW=\sum_i\int_{\R} C(\ee^z)P_i(z)\dd z,\qquad
+ L=\sum_i\int_{\R} F(\ee^z)P_i(z)\dd z.
+\]
+For the second identity the probabilities of first success telescope from survival one at $-\infty$ to zero at $+\infty$. Both sums unfold by nonnegativity. Each $P_i$ is decreasing. By integrating its superlevel sets (left half-lines), it suffices for $W\ge r$ to show
+\begin{equation}\label{prefix}
+ J(s)=\int_0^s [C(v)-rF(v)]\frac{\dd v}{v}\ \ge0\quad(s>0).
+\end{equation}
+All the inequalities here compare the two nonnegative integrals separately. We take $r=1.6299$.
+
+\subt{Locating the minimum}
+Let $d(s)=C(s)-rF(s)$. The sign of $d'$ is the sign of $S/F'-r$, with
+\[
+                 S(s)/F'(s)=2s\int_0^1 \exp((1-u^2)/(4s))\dd u.
+\]
+This is strictly convex and tends to infinity at both ends. Strict convexity follows by differentiating $s\exp(c/s)$ twice for $c>0$. Thus $d$ can increase, decrease and then increase, with no other turns. It starts at zero and ends at infinity. The checks below give $d(a)<0<d(b)$ for $a=1.322,\ b=1.323$. Consequently the only possible interior minimum of $J$ is at the upward crossing in $(a,b)$. There $J>0$ since $J(a)>0.00003$ and $|d|<0.01$ throughout $[a,b]$.
+
+\subt{Evaluating the logarithmic primitive}
+Put $w=1/(2\sqrt s)$, $g=\sqrt{s/\pi}\exp(-1/(4s))$. Then
+\[
+ B(s)=\int_0^s F(v)\frac{\dd v}{v}
+ =\log s-\gamma+\frac4{\sqrt\pi}\sum_{j\ge0}
+ \frac{(-1)^j w^{2j+1}}{j!(2j+1)^2},\qquad
+ J(s)=C(s)+2g-F(s)-(r+1/2)B(s).
+\]
+Indeed $B=\E[(\log s-\log \tau)_+]$ for a unit-distance hitting time $\tau$.
+The variable $1/(4\tau)$ has the gamma law of shape $1/2$ and rate one, so $\E\log\tau=\gamma$ by the gamma duplication formula and $\psi(1)=-\gamma$. The remaining term $\int_s^\infty S(v)\dd v/v=2\int_0^w\erf(u)\dd u/u$ gives the series. The expression for $J$ follows by differentiation and its limit at zero. The checker \texttt{lower.py} brackets the alternating series at $a,b$ after terms $j=29,30$ and uses interval evaluation between them. This proves \eqref{prefix} and, by page 3, $\rho\ge1.6299$.
+
+\page{5 \quad The single log gap}
+For one slot define $H(z)=S(\ee^z)$, $c(z)=C(\ee^z)$ and
+\[
+ P_h(z)=\prod_{j\ge1}H(z-jh),\qquad
+ I(h)=\int_\R c(z)P_h(z)\dd z,\qquad G=\inf_{h>0}I(h)/h.
+\]
+This is the unfolded formula on page 5. We prove a strict lower bound $1.78891248$ for the minimum and an upper bound $1.78891249$ using $h=0.475251$.
+
+\subt{Small gaps}
+Let $0<h\le1/32$ and $s\le 3h$. For $v\ge0$,
+\[
+ F(s\ee^{-v})\le F(s)\exp(-(\ee^v-1)/(4s)).
+\]
+To see this shift the Gaussian tail from lower endpoint $w$ to $w\ee^{v/2}$. The integrand loses at least the factor indicated. Thus $B(s)\le 4sF(s)$. A right-endpoint sum gives
+\[
+ 1-P_h(\log s)\le\sum_{j\ge1}F(s\ee^{-jh})\le B(s)/h
+ \le 12 F(3/32)<0.3.
+\]
+Also $C(s)\ge sS(s)\ge0.975s$. Integrate over $0<s\le3h$ with measure $\dd s/s$ to obtain $I(h)/h\ge3(0.975)(0.7)>2$.
+
+\subt{Large gaps}
+Suppose $h\ge5$. On $0\le z\le h$ the first survival factor is at least $S(1)>0.52$. The sum of failure probabilities from all later factors in the product is at most
+\[
+ \sum_{j\ge1}\exp(-\ee^{jh}/4)
+ \le \exp(-\ee^5/4)/(1-\exp(-5\ee^5/4))<0.01.
+\]
+Hence $P_h(z)>1/2$. Furthermore $C(s)\ge 2\sqrt{s/\pi}-1/2$ because $C(s)-2\sqrt{s/\pi}$ decreases to $-1/2$ by the explicit formula. We obtain
+\[
+ I(h)/h\ \ge\ \frac{4(\ee^{h/2}-1)/\sqrt\pi-h/2}{2h}>2
+\]
+by monotonicity and substitution at five. The scalar comparisons are in \texttt{constants.py}. It remains to bound a compact interval of positive gaps. Continuity on that interval follows from page 2 and guarantees attainment in the presence of the stated upper trial.
+
+\page{6 \quad A common complex strip for integration}
+We give details for both the scalar integral and the finite-list checker. Continue
+\[
+ H(z)=\erf(\ee^{-z/2}/2),\qquad
+ c(z)=\ee^z\int_0^1 H(z+\log v)\dd v
+\]
+to $|\operatorname{Im}z|\le0.6$, and write $x=\operatorname{Re}z$. The line integrals from zero and out to infinity along the ray of the erf argument give, with $b=\cos(0.6)>0.82$,
+\[
+ |H(z)|\le\min(b^{-1/2},\,\ee^{-x/2}/\sqrt\pi),\quad
+ |1-H(z)|\le b^{-1/2}\exp(-b\ee^{-x}/4),\quad
+ |c(z)|\le1.11\ee^x .
+\]
+For the tail integral, rotate the ray within the sector of Gaussian decay and bound by $b^{-1/2}\erfc(\sqrt b\,\ee^{-x/2}/2)$. This proves the stated bound and normal convergence of past products.
+
+For one arithmetic progression of arguments spaced by $L$, factors with real part below $-4$ cost in total at most $\exp(0.001/(1-\exp(-11L)))$ in modulus. Indeed $b\ee^4/4>11$ and the sum of the bounds on $|1-H|$ is at most $1.11\exp(-11)/(1-\exp(-11L))$, using $\ee^{kL}\ge1+kL$. Between $-4$ and zero there are at most $1+4/L$ factors, each below $\exp(0.11)$ in modulus. The nonnegative real parts have factors bounded by one. In a product of $m$ progressions reserve also the decay from the past copies of the current slot. For an argument with real part $x$ this gives
+\[
+ |P_i(z)|\le\exp\!\left(B_*-\frac{(x-L)_+^2}{4L}\right),\qquad
+ B_*=m\left[0.11(1+4/L)+\frac{0.001}{1-\exp(-11L)}\right],
+\]
+since $\sum_{j\ge1}(x-jL)_+\ge (x-L)_+^2/(2L)$. This works for any ordering of the list.
+
+Multiplication by $c$ and integration over a horizontal line now cost at most
+\[
+              V=\exp(1+B_*)\big(\ee^L+2\sqrt{\pi L}\,\ee^{2L}\big)
+\]
+per unfolded slot, by completing the square. The bounds imply uniform summability of the periodic extension on compact subsets of the closed strip. For the geometric integral, $m=1$ and $1/32\le L=h\le5$ give $V<\exp(28)$.
+
+\subt{Trapezoidal errors}
+Periodize an unfolded integrand at step $d$ by summing over all its translates by $kd$. Shifting the Fourier integral to the strip edges bounds the absolute value of coefficient $l\ne0$ by $(V/d)\exp(-1.2\pi |l|/d)$. Summing these bounds gives an integral error at most $2V/(\exp(1.2\pi/d)-1)$ for the infinite trapezoid rule. With $d=1/16$ this is below $10^{-13}$ for the geometric integral. The same argument for $D(y)$ in \eqref{mean} bounds the error in its mean from $n$ equally spaced phases by $2mV/(L(\exp(1.2\pi n/L)-1))$.
+
+\page{7 \quad Certifying the minimum over all gaps}
+Use the real grid $z=k/16$, retaining $-5\le z\le12$. On the left replace all terms with $z<-5$ by the geometric sum of $\ee^z/16$, namely $D_-=\ee^{-5}/(16(\ee^{1/16}-1))$. At each retained node truncate the survival product after $j=\lfloor(z+5)/h\rfloor$, giving $\widetilde P_h$. Both replacements are upper estimates. Each gives a valid lower estimate upon multiplication by $1-10^{-15}$. Indeed for $w=\ee^5/4>37$ the sum of omitted failure bounds, even including one extra term to replace $C(s)$ by $s$ via $C(s)\ge sS(s)$, is bounded by
+\[
+ \exp(-w)\left(1+\frac{1}{1-\exp(-w/32)}\right)<10^{-15}.
+\]
+For lower bounds discard $z>12$. For the upper trial $h\le1/2$, use $c(z)P_h(z)\le\exp(z-(z-1/2)^2/2)$ there by the same-slot estimate without any negative-axis cost on the real line. The derivative of this exponent is below $-10$. The omitted grid sum with step included is below $10^{-20}$.
+
+\subt{Interpolation is needed between tested gaps}
+The function $H$ is log-concave on the real line. For $v=\ee^{-z/2}/2$,
+\[
+ (\log H)'(z)=-\left(2\int_0^1\exp(v^2(1-u^2))\dd u\right)^{-1},
+\]
+which decreases with $z$. Thus the full product $P_h(z)$ is log-concave in $h$ at fixed $z$, by affine composition and limits. We use this property of the full product even when the truncation lengths at two endpoints differ.
+
+On $[a,b]$ put $h=(1-t)a+tb$, and at each node let $p,q$ be the lower replacements for $P_a,P_b$. For $0\le t\le1$,
+\[
+ P_h(z)\ge p^{1-t}q^t\ge p+t\,\frac{2p(q-p)}{q+p}.
+\]
+For $q\ge p$ this follows from $\exp(v)\ge1+v$ and $\log x\ge2(x-1)/(x+1)$ for $x\ge1$. If $q<p$, monotonicity of the true product in $h$ gives $P_h\ge p$ directly.
+
+Multiply the affine bound by $c(z)/16$, sum and add $(1-10^{-15})D_- -10^{-13}$. Compare with $1.78891248 h$ at both endpoints. Where the left bound alone exceeds the right target, monotonicity suffices. The 75 consecutive intervals of \texttt{partition.txt} cover $[1/32,5]$. The checks in \texttt{geometric.py} pass strictly throughout. For the upper trial the two positive errors are added before division by $h$. This completes the bounds on $G$.
+
+\page{8 \quad A checker for candidate counterexamples}
+The separate program \texttt{word.py} takes rational $L>0$, rational log durations $a_i$, and positive integers for precision in bits, phase count $n$, past extent $p$ and future extent $q$. It uses $y=kL/n$ for $0\le k<n$. Here the period and the list are independent inputs. A log duration can be negative and successive differences can have either sign.
+
+At a phase $y$ compute the forward cost $D_0$ of blocks $-p,\ldots,q$ starting with survival one. Keep also the final survival $s_0$. With $A_0=\sum_i\exp(a_i)$ let
+\[
+ d_-=A_0\exp(-pL)/(\exp L-1),\quad z=(q+1)L-y,\quad
+ r_+=\exp(L-(\max_i a_i+z)/2).
+\]
+Require $2d_-<1$ and $r_+<1$. Then
+\[
+ (1-2d_-)D_0\ \le D(y)\le\
+          d_-+D_0+s_0\,A_0\exp(z)/(1-r_+).
+\]
+The past blocks cost at most $d_-$ in total, and by $F(s)\le2s$ their survival product is at least $1-2d_-$. For the future, bound the cost of the first omitted block by its total duration times $s_0$. Each succeeding bound gains a factor $\exp L$ in duration and at most $\exp(-(\max_i a_i+z)/2)$ in survival by using the largest slot alone. Average both bounds and widen by the periodic trapezoid error on page 7.
+
+For any fixed rational input list and period, the tail, quadrature and arithmetic widths can be made arbitrarily small by increasing the four integer settings. A strict upper bound below $1.78891248$ therefore certifies a negative answer. The threshold here is sufficient. If the true gap is smaller than the uncertainty in the current bound on $G$, one would also need a finer geometric comparison. The same strip proof allows smaller steps and larger cutoffs, and the log-concavity test converges as the interval widths tend to zero.
+
+\subt{Cross-checks}
+The one-slot trial gives $W=1.788912482916771843\ldots$ by the phase method. A doubled and rescaled version gives a nested enclosure. A three-slot nonmonotone list and its cyclic shift with the moved slot increased by one period give overlapping narrow intervals at $1.80630197923904\ldots$. The programs also reject false cutoffs, malformed lists and insufficient truncations. See \texttt{controls.py}. All numerical inequalities needed for the proof use real balls with outward rounding.
+
+Exploratory optimizations with 2, 3, 4, 6, 9 and 14 slots found no improvement, including trials allowing durations to decrease. These runs are floating-point diagnostics. The general equality question remains open in this work.
+
+\page{9 \quad Physical context and reproduction}
+For a known hitting-time law, repeating a single duration can optimize the mean completion time, as discussed in \cite{bounds}. The usual single-target argument compares $C(s)$ to a multiple of $F(s)$ pointwise. Here a fixed duration in physical units cannot track $x^2$. The log-scale comparison in Section 4 takes account of that loss of information.
+
+Ku\'smierz and Toyoizumi \cite{scale} analyzed a reset rate proportional to the inverse of the elapsed time, explicitly treating a Brownian target at an unknown distance. Their rate family and our geometric timing both avoid a prescribed distance scale asymptotically. In our problem the searcher may correlate all durations and the figure of merit is a worst asymptotic normalized expectation. An average over a given target law, as in \cite{evans,garcia}, defines a different optimization. The finite prior in Section 2 serves only to prove the reduction.
+
+\begin{thebibliography}{9}
+\bibitem{scale} {\L}.\ Ku\'smierz and T.\ Toyoizumi,
+\href{https://arxiv.org/abs/1812.11577v3}{Robust random search with scale-free stochastic resetting}, 2019, Sections III C--D and Fig.~2.
+\bibitem{bounds} D.\ Starkov and S.\ Belan,
+\href{https://arxiv.org/abs/2209.06611v4}{Universal performance bounds of restart}, especially Eq.~(1) and the discussion of optimal periodic restart.
+\bibitem{evans} M.\ R.\ Evans and S.\ Ray,
+\href{https://arxiv.org/abs/2410.01941v2}{Stochastic resetting prevails over sharp restart for broad target distributions}, 2025 version.
+\bibitem{garcia} G.\ Garc\'ia-Valladares, A.\ Prados, A.\ Manacorda and C.\ A.\ Plata,
+\href{https://arxiv.org/abs/2505.16626v2}{How target distributions shape optimal stochastic resetting}, 2026 version.
+\end{thebibliography}
+
+\subt{Reproduction}
+Use \texttt{sh run.sh} in the repository. The proof checks use Python with python-flint 0.9.0 and assertions enabled. The partition is data, with no optimizer required for its verification. The last two diagnostics use NumPy and SciPy. See the guide and \texttt{check\_output.txt} for details. The analytical arguments, including the finite horizon comparison and integration errors, require mathematical review.
+
+Xinglang Zhang and Zhiqing Cui contributed equally, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with formulation, literature searches, mathematics, code, verification and writing. Original text and data CC BY 4.0. Original code Apache-2.0.
+\end{document}
